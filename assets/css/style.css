@@ -420,13 +420,32 @@ p { margin: 0 0 1em; }
 .tags li { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 0.9rem; margin: 0; }
 .tags li::marker { content: ""; }
 
-/* Print the resume cleanly (File → Print → Save as PDF) */
+/* Print the resume cleanly (File → Print → Save as PDF).
+   Sized to fit on two pages on both US Letter and A4. */
+@page { margin: 0.5in 0.6in; }
 @media print {
-  .site-header, .site-footer, .no-print, .pager, .breadcrumb { display: none !important; }
-  body { background: #fff; font-size: 11pt; }
-  .page-head { padding: 0 0 12px; background: #fff; }
-  .section { padding: 12px 0; }
+  .site-header, .site-footer, .no-print, .pager, .breadcrumb, .skip-link { display: none !important; }
+  body { background: #fff; font-size: 10pt; line-height: 1.4; color: #000; }
+  .container, .narrow { padding: 0; max-width: none; }
   a { color: inherit; text-decoration: none; }
-  .job { break-inside: avoid; padding: 10px 0; }
-  .tags li { border: 0; padding: 0 8px 0 0; }
+
+  .page-head { padding: 0 0 8px; background: #fff; border-bottom: 1px solid var(--line); }
+  .page-head h1 { font-size: 22pt; margin: 0 0 2px; }
+  .resume-contact { margin: 0; gap: 2px 14px; font-size: 9.5pt; }
+  .section { padding: 8px 0 0; }
+
+  .prose p { margin: 0 0 0.5em; }
+  .prose h2 { font-size: 13pt; margin: 0.9em 0 0.2em; }
+  .prose ul { margin: 0; padding-left: 1.1em; }
+  .prose li { margin-bottom: 0.15em; }
+  h2, h3, .where { break-after: avoid; }
+
+  .job { break-inside: avoid; padding: 6px 0; }
+  .job h3 { font-size: 11pt; }
+  .job .where { margin: 0 0 3px; font-size: 9.5pt; }
+
+  /* Skills and tools print as compact comma-separated lines */
+  .tags { display: block; margin: 0 0 0.3em; }
+  .tags li { display: inline; border: 0; padding: 0; background: none; font-size: 10pt; }
+  .tags li:not(:last-child)::after { content: ", "; }
 }
